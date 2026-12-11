@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101851-3AAB-DorogovtsevKrapivskyTreeLaplacianPolynomialRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_n$ be the generation-$n$ tree of the constrained deterministic simplicial complex model $\\mathrm{DSC}(1)$ defined below. Let $L_n$ be its ordinary graph Laplacian, and use the characteristic polynomial convention $\\Pi_n(\\lambda)=\\det(L_n-\\lambda I_{2^n})$.\n\nDefine polynomials $\\pi_i,\\theta_i,\\sigma_i,\\widetilde{\\sigma}_i$ in $\\mathbb{Z}[\\lambda]$ by the following initial values and recurrences:\n$$\\begin{aligned}\n\\pi_1&=2-\\lambda, & \\pi_2&=\\pi_1^2-2,\\\\\n\\theta_3&=1-\\lambda, & \\pi_3&=\\pi_2^2-2\\theta_3^2,\\\\\n\\theta_4&=\\theta_3^2-\\lambda, & \\pi_4&=\\pi_3^2-2\\theta_3^2\\theta_4^2,\\\\\n\\sigma_4&=2, & \\widetilde{\\sigma}_4&=1.\n\\end{aligned}$$\nFor every integer $k\\ge 5$, compute the auxiliary polynomials and then the factor in the given order:\n$$\\begin{aligned}\n\\sigma_k&=\\sigma_{k-1}\\widetilde{\\sigma}_{k-1}-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\widetilde{\\sigma}_k&=\\widetilde{\\sigma}_{k-1}^2-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\theta_k&=\\theta_{k-1}^2-\\lambda\\prod_{i=5}^{k}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\pi_k&=\\pi_{k-1}^2-2\\prod_{i=3}^{k}\\theta_i^2.\n\\end{aligned}$$\nProducts over empty index intervals equal one. These rules determine all the indicated polynomial values uniquely.\n\nProve that $\\deg\\pi_i=2^{i-1}$ for every integer $i\\ge 1$ and that the characteristic polynomial has the following factorization in every finite generation $n\\ge 0$:\n$$\\boxed{\\Pi_n(\\lambda)=-\\lambda\\prod_{i=1}^{n}\\pi_i(\\lambda).}$$\nThe original conjecture is the continuation of the pattern in this factorization and its recurrence to arbitrarily large generations. The authors report direct computations through generation nine in the paper.",
+          "title": "Dorogovtsev and Krapivsky’s conjecture on the Laplacian characteristic polynomial of constrained deterministic trees",
+          "value": "An exact all-generation polynomial identity would give a recursive means of computing the complete Laplacian spectrum of every finite tree in the constrained deterministic growth model."
+        },
+        "zh": {
+          "statement": "设 $T_n$ 为下文定义的受限确定性单纯复形模型 $\\mathrm{DSC}(1)$ 生成的第 $n$ 代树。记 $L_n$ 为其普通图拉普拉斯矩阵，采用特征多项式约定 $\\Pi_n(\\lambda)=\\det(L_n-\\lambda I_{2^n})$。\n\n在 $\\mathbb{Z}[\\lambda]$ 中，由以下初值及递推关系定义多项式 $\\pi_i,\\theta_i,\\sigma_i,\\widetilde{\\sigma}_i$：\n$$\\begin{aligned}\n\\pi_1&=2-\\lambda, & \\pi_2&=\\pi_1^2-2,\\\\\n\\theta_3&=1-\\lambda, & \\pi_3&=\\pi_2^2-2\\theta_3^2,\\\\\n\\theta_4&=\\theta_3^2-\\lambda, & \\pi_4&=\\pi_3^2-2\\theta_3^2\\theta_4^2,\\\\\n\\sigma_4&=2, & \\widetilde{\\sigma}_4&=1.\n\\end{aligned}$$\n对每个整数 $k\\ge 5$，按下列顺序计算辅助多项式及因子：\n$$\\begin{aligned}\n\\sigma_k&=\\sigma_{k-1}\\widetilde{\\sigma}_{k-1}-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\widetilde{\\sigma}_k&=\\widetilde{\\sigma}_{k-1}^2-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\theta_k&=\\theta_{k-1}^2-\\lambda\\prod_{i=5}^{k}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\pi_k&=\\pi_{k-1}^2-2\\prod_{i=3}^{k}\\theta_i^2.\n\\end{aligned}$$\n空指标区间上的乘积等于一。上述规则唯一确定所用指标范围内的多项式。\n\n证明对每个整数 $i\\ge 1$ 都有 $\\deg\\pi_i=2^{i-1}$，并且对每个有限代数 $n\\ge 0$，特征多项式具有以下分解：\n$$\\boxed{\\Pi_n(\\lambda)=-\\lambda\\prod_{i=1}^{n}\\pi_i(\\lambda).}$$\n原作者猜想此分解及递推模式可推广到任意大的代数。文中报告了直至第九代的直接计算结果。",
+          "title": "Dorogovtsev 与 Krapivsky 关于受限确定性树的拉普拉斯特征多项式猜想",
+          "value": "任意代数的精确多项式恒等式将为递推计算受限确定性增长模型中每棵有限树的完整拉普拉斯谱提供依据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Three, subsection D, equations one hundred twenty through one hundred twenty-two, page thirteen.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky identified the factorization and the auxiliary polynomial recurrence from direct computations through generation nine, and proposed that the pattern continues for larger generations. Appendix B describes the finite checks.",
+        "revision": "ff422f7feb50bc8275ddff2760feb6ea2122ada5",
+        "sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b"
+      },
+      "state": "preparing",
+      "target_digest": "4389f66c664a9bf6df5be9b434f926fbfe6948be0df1410c159ae36d500743cf"
+    }
+  }
 }
