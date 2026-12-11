@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define polynomials $\\pi_i,\\theta_i,\\sigma_i,\\widetilde{\\sigma}_i$ in $\\mathbb{Z}[\\lambda]$ by the following initial values and recurrences:",
+      "id": "polynomial-domain",
+      "lean_fragment": "  let x : Polynomial ℤ := Polynomial.X\n  ∃ pi theta sigma sigmaTilde : ℕ → Polynomial ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start at generation zero with a single vertex and no edges. At each step retain all existing vertices and edges, and attach to every existing vertex exactly one distinct new leaf joined to it by a single edge, with no other new edges. This is the dimension-one constrained model.\n\nFor an explicit labeling, take the vertex set $V_n=\\{0,1,\\ldots,2^n-1\\}$. At the step from generation $t$ to generation $t+1$, add the edges $\\{u,u+2^t\\}$ for the integers $0\\le u<2^t$, retaining the older edges. Thus $A_n$ is the adjacency matrix of the simple graph whose edges are the union of these edge sets for $0\\le t<n$.",
+      "id": "generation-tree",
+      "lean_fragment": "      let adjacency : Fin (2 ^ n) → Fin (2 ^ n) → ℤ :=\n        fun u v =>\n          (Finset.range n).sum (fun t =>\n            if (u.val < 2 ^ t ∧ v.val = u.val + 2 ^ t) ∨\n                (v.val < 2 ^ t ∧ u.val = v.val + 2 ^ t)\n            then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n$ be the generation-$n$ tree of the constrained deterministic simplicial complex model $\\mathrm{DSC}(1)$ defined below. Let $L_n$ be its ordinary graph Laplacian, and use the characteristic polynomial convention $\\Pi_n(\\lambda)=\\det(L_n-\\lambda I_{2^n})$.",
+      "id": "laplacian-and-sign",
+      "lean_fragment": "      let shiftedLaplacian : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (Polynomial ℤ) :=\n        fun u v =>\n          if u = v then\n            Polynomial.C ((Finset.univ : Finset (Fin (2 ^ n))).sum\n              (fun w => adjacency u w)) - x\n          else -Polynomial.C (adjacency u v)\n      Matrix.det shiftedLaplacian = -x * (Finset.Icc 1 n).prod pi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\n\\pi_1&=2-\\lambda, & \\pi_2&=\\pi_1^2-2,\\\\\n\\theta_3&=1-\\lambda, & \\pi_3&=\\pi_2^2-2\\theta_3^2,\\\\\n\\theta_4&=\\theta_3^2-\\lambda, & \\pi_4&=\\pi_3^2-2\\theta_3^2\\theta_4^2,\\\\\n\\sigma_4&=2, & \\widetilde{\\sigma}_4&=1.\n\\end{aligned}$$",
+      "id": "initial-values",
+      "lean_fragment": "    pi 1 = 2 - x ∧\n    pi 2 = pi 1 ^ 2 - 2 ∧\n    theta 3 = 1 - x ∧\n    pi 3 = pi 2 ^ 2 - 2 * theta 3 ^ 2 ∧\n    theta 4 = theta 3 ^ 2 - x ∧\n    pi 4 = pi 3 ^ 2 - 2 * theta 3 ^ 2 * theta 4 ^ 2 ∧\n    sigma 4 = 2 ∧ sigmaTilde 4 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 5$, compute the auxiliary polynomials and then the factor in the given order:\n$$\\begin{aligned}\n\\sigma_k&=\\sigma_{k-1}\\widetilde{\\sigma}_{k-1}-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\widetilde{\\sigma}_k&=\\widetilde{\\sigma}_{k-1}^2-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\theta_k&=\\theta_{k-1}^2-\\lambda\\prod_{i=5}^{k}\\sigma_i\\widetilde{\\sigma}_i,\\\\",
+      "id": "auxiliary-recurrences",
+      "lean_fragment": "    (∀ k : ℕ, 5 ≤ k →\n      let priorProduct : Polynomial ℤ :=\n        (Finset.Icc 5 (k - 2)).prod (fun i => sigma i * sigmaTilde i)\n      sigma k = sigma (k - 1) * sigmaTilde (k - 1) - x * priorProduct ∧\n      sigmaTilde k = sigmaTilde (k - 1) ^ 2 - x * priorProduct ∧\n      theta k = theta (k - 1) ^ 2 -\n        x * (Finset.Icc 5 k).prod (fun i => sigma i * sigmaTilde i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi_k&=\\pi_{k-1}^2-2\\prod_{i=3}^{k}\\theta_i^2.\n\\end{aligned}$$",
+      "id": "factor-recurrence",
+      "lean_fragment": "      pi k = pi (k - 1) ^ 2 -\n        2 * (Finset.Icc 3 k).prod (fun i => theta i ^ 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\deg\\pi_i=2^{i-1}$ for every integer $i\\ge 1$",
+      "id": "factor-degrees",
+      "lean_fragment": "    (∀ i : ℕ, 1 ≤ i → (pi i).natDegree = 2 ^ (i - 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\deg\\pi_i=2^{i-1}$ for every integer $i\\ge 1$ and that the characteristic polynomial has the following factorization in every finite generation $n\\ge 0$:\n$$\\boxed{\\Pi_n(\\lambda)=-\\lambda\\prod_{i=1}^{n}\\pi_i(\\lambda).}$$",
+      "id": "all-generation-factorization",
+      "lean_fragment": "    ∀ n : ℕ,\n      let adjacency : Fin (2 ^ n) → Fin (2 ^ n) → ℤ :=\n        fun u v =>\n          (Finset.range n).sum (fun t =>\n            if (u.val < 2 ^ t ∧ v.val = u.val + 2 ^ t) ∨\n                (v.val < 2 ^ t ∧ u.val = v.val + 2 ^ t)\n            then 1 else 0)\n      let shiftedLaplacian : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (Polynomial ℤ) :=\n        fun u v =>\n          if u = v then\n            Polynomial.C ((Finset.univ : Finset (Fin (2 ^ n))).sum\n              (fun w => adjacency u w)) - x\n          else -Polynomial.C (adjacency u v)\n      Matrix.det shiftedLaplacian = -x * (Finset.Icc 1 n).prod pi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff422f7feb50bc8275ddff2760feb6ea2122ada5",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the tree and its ordinary graph Laplacian, fixes the initial polynomials and their recursion, and states the factor degrees and determinant identity for every applicable index and generation.",
+      "credit": "S. N. Dorogovtsev and P. L. Krapivsky proposed that the factorization and recurrence persist at larger generations. Their 2025 preprint reports direct computations through generation nine and gives finite checks in Appendix B.",
+      "motivation": "An exact rule for the characteristic polynomial at every finite generation would let one compute the complete Laplacian spectrum of each tree in the constrained growth model.",
+      "statement": "Let $T_n$ be the generation-$n$ tree of the constrained deterministic simplicial complex model $\\mathrm{DSC}(1)$ defined below. Let $L_n$ be its ordinary graph Laplacian, and use the characteristic polynomial convention $\\Pi_n(\\lambda)=\\det(L_n-\\lambda I_{2^n})$.\n\nDefine polynomials $\\pi_i,\\theta_i,\\sigma_i,\\widetilde{\\sigma}_i$ in $\\mathbb{Z}[\\lambda]$ by the following initial values and recurrences:\n$$\\begin{aligned}\n\\pi_1&=2-\\lambda, & \\pi_2&=\\pi_1^2-2,\\\\\n\\theta_3&=1-\\lambda, & \\pi_3&=\\pi_2^2-2\\theta_3^2,\\\\\n\\theta_4&=\\theta_3^2-\\lambda, & \\pi_4&=\\pi_3^2-2\\theta_3^2\\theta_4^2,\\\\\n\\sigma_4&=2, & \\widetilde{\\sigma}_4&=1.\n\\end{aligned}$$\nFor every integer $k\\ge 5$, compute the auxiliary polynomials and then the factor in the given order:\n$$\\begin{aligned}\n\\sigma_k&=\\sigma_{k-1}\\widetilde{\\sigma}_{k-1}-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\widetilde{\\sigma}_k&=\\widetilde{\\sigma}_{k-1}^2-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\theta_k&=\\theta_{k-1}^2-\\lambda\\prod_{i=5}^{k}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\pi_k&=\\pi_{k-1}^2-2\\prod_{i=3}^{k}\\theta_i^2.\n\\end{aligned}$$\nProducts over empty index intervals equal one. These rules determine all the indicated polynomial values uniquely.\n\nProve that $\\deg\\pi_i=2^{i-1}$ for every integer $i\\ge 1$ and that the characteristic polynomial has the following factorization in every finite generation $n\\ge 0$:\n$$\\boxed{\\Pi_n(\\lambda)=-\\lambda\\prod_{i=1}^{n}\\pi_i(\\lambda).}$$\nThe original conjecture is the continuation of the pattern in this factorization and its recurrence to arbitrarily large generations. The authors report direct computations through generation nine in the paper.",
+      "title": "Dorogovtsev and Krapivsky’s conjecture on the Laplacian characteristic polynomial of constrained deterministic trees"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出树的增长规则和普通图拉普拉斯矩阵，固定多项式初值与递推，并要求每个适用指标的因子次数及每一有限代的行列式分解均成立。",
+      "credit": "S. N. Dorogovtsev 与 P. L. Krapivsky 提出分解和递推在更高代仍成立。他们在二〇二五年预印本中报告了直到第九代的直接计算，附录 B 给出了有限代的核验。",
+      "motivation": "确定每一有限代树的特征多项式递推，就可以用同一套规则计算受限增长模型中任意一代树的完整拉普拉斯谱。",
+      "statement": "设 $T_n$ 为下文定义的受限确定性单纯复形模型 $\\mathrm{DSC}(1)$ 生成的第 $n$ 代树。记 $L_n$ 为其普通图拉普拉斯矩阵，采用特征多项式约定 $\\Pi_n(\\lambda)=\\det(L_n-\\lambda I_{2^n})$。\n\n在 $\\mathbb{Z}[\\lambda]$ 中，由以下初值及递推关系定义多项式 $\\pi_i,\\theta_i,\\sigma_i,\\widetilde{\\sigma}_i$：\n$$\\begin{aligned}\n\\pi_1&=2-\\lambda, & \\pi_2&=\\pi_1^2-2,\\\\\n\\theta_3&=1-\\lambda, & \\pi_3&=\\pi_2^2-2\\theta_3^2,\\\\\n\\theta_4&=\\theta_3^2-\\lambda, & \\pi_4&=\\pi_3^2-2\\theta_3^2\\theta_4^2,\\\\\n\\sigma_4&=2, & \\widetilde{\\sigma}_4&=1.\n\\end{aligned}$$\n对每个整数 $k\\ge 5$，按下列顺序计算辅助多项式及因子：\n$$\\begin{aligned}\n\\sigma_k&=\\sigma_{k-1}\\widetilde{\\sigma}_{k-1}-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\widetilde{\\sigma}_k&=\\widetilde{\\sigma}_{k-1}^2-\\lambda\\prod_{i=5}^{k-2}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\theta_k&=\\theta_{k-1}^2-\\lambda\\prod_{i=5}^{k}\\sigma_i\\widetilde{\\sigma}_i,\\\\\n\\pi_k&=\\pi_{k-1}^2-2\\prod_{i=3}^{k}\\theta_i^2.\n\\end{aligned}$$\n空指标区间上的乘积等于一。上述规则唯一确定所用指标范围内的多项式。\n\n证明对每个整数 $i\\ge 1$ 都有 $\\deg\\pi_i=2^{i-1}$，并且对每个有限代数 $n\\ge 0$，特征多项式具有以下分解：\n$$\\boxed{\\Pi_n(\\lambda)=-\\lambda\\prod_{i=1}^{n}\\pi_i(\\lambda).}$$\n原作者猜想此分解及递推模式可推广到任意大的代数。文中报告了直至第九代的直接计算结果。",
+      "title": "Dorogovtsev 与 Krapivsky 关于受限确定性树的拉普拉斯特征多项式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101851-3AAB-DorogovtsevKrapivskyTreeLaplacianPolynomialRecurrence",
+  "review_scope": {
+    "boundary_cases": "The seed generation has a one-entry zero Laplacian and its shifted determinant is minus the indeterminate. The factor product is empty there. The lagged auxiliary products are empty at recurrence indices five and six. Each degree index is positive.",
+    "correspondence": {
+      "conclusion": "For every positive factor index the degree is two raised to an exponent equal to the factor index decreased by one. At every finite generation the determinant of the Laplacian minus the indeterminate times the identity is minus that indeterminate times the inclusive product of the factors through the generation.",
+      "correspondence": "The natural-number labeling is a relabeling of the paper’s tree. The target uses the same integer polynomial identities, inclusive product limits, positive factor indices, ordinary Laplacian, and sign.",
+      "definitions": "The dimension-one instance of the constrained process attaches a new leaf to each old vertex at each step. Equation sixty-eight identifies the ordinary graph Laplacian as the incidence matrix times its transpose, giving the degree matrix minus the adjacency matrix.",
+      "hypotheses": "The seed is a single vertex, the graph uses dimension bound one, and the factor polynomials are fixed by the eight initial equalities and the four recurrences. The common generation and recurrence indices are natural numbers with the stated lower bounds.",
+      "reviewer": "site-review-sDIujPMEdHeViealkA9LZITRMPRDkoiVWmaSunVxI9M",
+      "scope": "The target is equations one hundred twenty through one hundred twenty-two including the degrees stated after the factorization. The adjacency spectrum, asymptotic spectral estimates, and the unconstrained degree-set identity belong to different source questions.",
+      "source_statement": "Dorogovtsev and Krapivsky, Deterministic simplicial complexes, arXiv version one, pages twelve and thirteen, Section Three subsection D. The text introducing equation one hundred twenty explicitly conjectures that the pattern extends beyond the finite computations."
+    },
+    "dependencies": "The target imports Mathlib for finite types, sums and products, integer polynomials, matrices and determinants. It has no dependency on the degree-shift result or on any finite numerical check as a hypothesis.",
+    "domains": "Graph vertices are the natural labels below two to the generation power. The polynomial ring over the integers contains all entries of the shifted matrix and all coefficients given by the recursion. Its injective map into real polynomials preserves the identities and degrees.",
+    "nonvacuity": "The initial values and the step order determine all used polynomial values. At each step the two sigma polynomials can be obtained first, then theta, then pi. The determinant is independently defined by the graph, so its equality with the recursively specified factors remains the conjecture.",
+    "preparer": "site-publication-ff422f7feb50bc8275ddff2760feb6ea2122ada5",
+    "reviewer": "site-review-sDIujPMEdHeViealkA9LZITRMPRDkoiVWmaSunVxI9M",
+    "source_sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b",
+    "target_digest": "4389f66c664a9bf6df5be9b434f926fbfe6948be0df1410c159ae36d500743cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. N. Dorogovtsev",
+      "P. L. Krapivsky"
+    ],
+    "locator": "Section Three, subsection D, equations one hundred twenty through one hundred twenty-two, page thirteen.",
+    "path": "README.md",
+    "prior_credit": "Dorogovtsev and Krapivsky identified the factorization and the auxiliary polynomial recurrence from direct computations through generation nine, and proposed that the pattern continues for larger generations. Appendix B describes the finite checks.",
+    "revision": "ff422f7feb50bc8275ddff2760feb6ea2122ada5",
+    "sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b"
+  },
+  "source_digest": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b",
+  "sources": {
+    "README.md": {
+      "sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : Polynomial ℤ := Polynomial.X\n  ∃ pi theta sigma sigmaTilde : ℕ → Polynomial ℤ,\n    pi 1 = 2 - x ∧\n    pi 2 = pi 1 ^ 2 - 2 ∧\n    theta 3 = 1 - x ∧\n    pi 3 = pi 2 ^ 2 - 2 * theta 3 ^ 2 ∧\n    theta 4 = theta 3 ^ 2 - x ∧\n    pi 4 = pi 3 ^ 2 - 2 * theta 3 ^ 2 * theta 4 ^ 2 ∧\n    sigma 4 = 2 ∧ sigmaTilde 4 = 1 ∧\n    (∀ k : ℕ, 5 ≤ k →\n      let priorProduct : Polynomial ℤ :=\n        (Finset.Icc 5 (k - 2)).prod (fun i => sigma i * sigmaTilde i)\n      sigma k = sigma (k - 1) * sigmaTilde (k - 1) - x * priorProduct ∧\n      sigmaTilde k = sigmaTilde (k - 1) ^ 2 - x * priorProduct ∧\n      theta k = theta (k - 1) ^ 2 -\n        x * (Finset.Icc 5 k).prod (fun i => sigma i * sigmaTilde i) ∧\n      pi k = pi (k - 1) ^ 2 -\n        2 * (Finset.Icc 3 k).prod (fun i => theta i ^ 2)) ∧\n    (∀ i : ℕ, 1 ≤ i → (pi i).natDegree = 2 ^ (i - 1)) ∧\n    ∀ n : ℕ,\n      let adjacency : Fin (2 ^ n) → Fin (2 ^ n) → ℤ :=\n        fun u v =>\n          (Finset.range n).sum (fun t =>\n            if (u.val < 2 ^ t ∧ v.val = u.val + 2 ^ t) ∨\n                (v.val < 2 ^ t ∧ u.val = v.val + 2 ^ t)\n            then 1 else 0)\n      let shiftedLaplacian : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) (Polynomial ℤ) :=\n        fun u v =>\n          if u = v then\n            Polynomial.C ((Finset.univ : Finset (Fin (2 ^ n))).sum\n              (fun w => adjacency u w)) - x\n          else -Polynomial.C (adjacency u v)\n      Matrix.det shiftedLaplacian = -x * (Finset.Icc 1 n).prod pi\n",
+    "state": "preparing",
+    "target_digest": "4389f66c664a9bf6df5be9b434f926fbfe6948be0df1410c159ae36d500743cf"
+  },
+  "target_id": "proposition"
+}
