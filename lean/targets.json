@@ -24,6 +24,30 @@
           "value": "任意代数的精确多项式恒等式将为递推计算受限确定性增长模型中每棵有限树的完整拉普拉斯谱提供依据。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed generation has a one-entry zero Laplacian and its shifted determinant is minus the indeterminate. The factor product is empty there. The lagged auxiliary products are empty at recurrence indices five and six. Each degree index is positive.",
+        "correspondence": {
+          "conclusion": "For every positive factor index the degree is two raised to an exponent equal to the factor index decreased by one. At every finite generation the determinant of the Laplacian minus the indeterminate times the identity is minus that indeterminate times the inclusive product of the factors through the generation.",
+          "correspondence": "The natural-number labeling is a relabeling of the paper’s tree. The target uses the same integer polynomial identities, inclusive product limits, positive factor indices, ordinary Laplacian, and sign.",
+          "definitions": "The dimension-one instance of the constrained process attaches a new leaf to each old vertex at each step. Equation sixty-eight identifies the ordinary graph Laplacian as the incidence matrix times its transpose, giving the degree matrix minus the adjacency matrix.",
+          "hypotheses": "The seed is a single vertex, the graph uses dimension bound one, and the factor polynomials are fixed by the eight initial equalities and the four recurrences. The common generation and recurrence indices are natural numbers with the stated lower bounds.",
+          "reviewer": "site-review-sDIujPMEdHeViealkA9LZITRMPRDkoiVWmaSunVxI9M",
+          "scope": "The target is equations one hundred twenty through one hundred twenty-two including the degrees stated after the factorization. The adjacency spectrum, asymptotic spectral estimates, and the unconstrained degree-set identity belong to different source questions.",
+          "source_statement": "Dorogovtsev and Krapivsky, Deterministic simplicial complexes, arXiv version one, pages twelve and thirteen, Section Three subsection D. The text introducing equation one hundred twenty explicitly conjectures that the pattern extends beyond the finite computations."
+        },
+        "dependencies": "The target imports Mathlib for finite types, sums and products, integer polynomials, matrices and determinants. It has no dependency on the degree-shift result or on any finite numerical check as a hypothesis.",
+        "domains": "Graph vertices are the natural labels below two to the generation power. The polynomial ring over the integers contains all entries of the shifted matrix and all coefficients given by the recursion. Its injective map into real polynomials preserves the identities and degrees.",
+        "evidence": {
+          "audit_sha256": "098166ea20eaf7f36782aa6d4e43cd24f1c7d29579bc39d7071627abfb2a316c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48f8b3e5a3074ddd0725b56f2fa086ee33cd1824b0e18920c2576ca4c7c32dc3"
+        },
+        "nonvacuity": "The initial values and the step order determine all used polynomial values. At each step the two sigma polynomials can be obtained first, then theta, then pi. The determinant is independently defined by the graph, so its equality with the recursively specified factors remains the conjecture.",
+        "preparer": "site-publication-ff422f7feb50bc8275ddff2760feb6ea2122ada5",
+        "reviewer": "site-review-sDIujPMEdHeViealkA9LZITRMPRDkoiVWmaSunVxI9M",
+        "source_sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b",
+        "target_digest": "4389f66c664a9bf6df5be9b434f926fbfe6948be0df1410c159ae36d500743cf"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "ff422f7feb50bc8275ddff2760feb6ea2122ada5",
         "sha256": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4389f66c664a9bf6df5be9b434f926fbfe6948be0df1410c159ae36d500743cf"
     }
   }

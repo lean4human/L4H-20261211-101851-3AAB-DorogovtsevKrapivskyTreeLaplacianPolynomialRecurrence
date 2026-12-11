@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Initial indices are one for pi, three for theta, and four for each sigma sequence. Lower unused indices can be assigned any value without affecting a stated product.",
+      "clause": "polynomial-domain",
+      "conclusion": "The source polynomials can be treated as integer polynomials. Coefficient inclusion into the real polynomials preserves and reflects their equality and their degrees.",
+      "definitions": "The indeterminate is Polynomial.X and each sequence takes values in the ring of polynomials with integer coefficients.",
+      "dependencies": "Polynomial arithmetic and the indeterminate come from Mathlib. The coefficient domain does not require algebraic closure or a spectral theorem.",
+      "hypotheses": "The published initial values are integral, and the recursive operations consist of integer constants, subtraction, multiplication, squaring, and finite products.",
+      "nonvacuity": "The finite dependency order yields the used values by recursion. The existential binder also requires those very sequences to satisfy the extra degree and determinant assertions.",
+      "quantifiers": "One common quadruple of sequences is chosen before the universal recurrence, degree, and generation clauses, so the factors cannot vary independently with the generation.",
+      "scope_and_credit": "The four sequences are those of Dorogovtsev and Krapivsky in equations one hundred twenty through one hundred twenty-two and the adjoining text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation zero the vertex type has one element and the step range is empty. At the first step the only fresh label is one and the old label is zero.",
+      "clause": "generation-tree",
+      "conclusion": "The sum of indicators is the adjacency matrix of the stated simple graph. A larger endpoint lies in exactly one step birth interval, so a pair cannot contribute more than once.",
+      "definitions": "At step t the fresh labels are the old labels plus two to the power t, and the symmetric indicator creates an edge exactly between an old label and its assigned fresh label.",
+      "dependencies": "Fin and the finite sum implement vertex and step enumeration. Retaining all earlier indicators is what retains the older edges.",
+      "hypotheses": "Section Two subsection A starts with one vertex. Section Three subsection A specializes the growth rule to adding one leaf per vertex when the dimension bound is one.",
+      "nonvacuity": "The same labels represent the old graph at all later stages, and one fresh label exists for every old label at each step. The graph is fixed for every natural generation.",
+      "quantifiers": "For each natural generation, vertices have labels below two to that power and the step index ranges over all natural numbers strictly below the generation.",
+      "scope_and_credit": "The construction is the dimension-one case in Section Three subsection A, pages eight and nine. Equation seventy-five identifies it as a tree and gives its vertex count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lone vertex has degree zero at generation zero. The shifted matrix then has the negative indeterminate as its sole entry, fixing the sign at that endpoint too.",
+      "clause": "laplacian-and-sign",
+      "conclusion": "The left-hand side is the determinant of the Laplacian minus the indeterminate times the identity. Its sign matches the minus-indeterminate factor in equation one hundred twenty.",
+      "definitions": "The adjacency row sum is the vertex degree because the graph has no loops. The diagonal of the shifted matrix is that degree minus the indeterminate and the off-diagonal is the negative adjacency entry.",
+      "dependencies": "Polynomial.C embeds the integer adjacency values and degrees as constants, and the determinant is formed over the polynomial ring.",
+      "hypotheses": "The matrix is the ordinary combinatorial graph Laplacian of the simple tree. Equation sixty-eight supplies the equivalent incidence-matrix convention.",
+      "nonvacuity": "Degrees and matrix entries are computed from the growth rule, independently of all four recursively specified polynomial sequences.",
+      "quantifiers": "The same matrix convention applies for every natural generation and for its whole finite vertex index type.",
+      "scope_and_credit": "This uses the zero-order Hodge Laplacian identified in Section Two subsection D and the ordinary tree Laplacian named at the start of Section Three subsection D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base conditions stop at index four; the first recurrence step is at index five. The value of a sequence before its first use is irrelevant.",
+      "clause": "initial-values",
+      "conclusion": "Pi three subtracts twice the square of theta three from the square of pi two. Pi four subtracts twice the product of the squares of theta three and theta four from the square of pi three.",
+      "definitions": "Pi one is two minus the indeterminate. Pi two squares pi one and subtracts two. Theta three is one minus the indeterminate and theta four squares theta three and subtracts the indeterminate.",
+      "dependencies": "The initialization uses only the indeterminate, integer constants, and polynomial ring operations and does not refer to a determinant.",
+      "hypotheses": "The initial sigma and tilde sigma values at index four are two and one, respectively. The initial factors and two theta values precede the general step.",
+      "nonvacuity": "These ordered assignments explicitly determine the required starting values within the polynomial ring, leaving no choice for the used initial entries.",
+      "quantifiers": "The eight equalities are simultaneous requirements on the same polynomial sequences, at the fixed indices one through four where each sequence is used.",
+      "scope_and_credit": "The first six displayed assignments are equation one hundred twenty-one. The two sigma seeds come from the sentence immediately following equation one hundred twenty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At indices five and six the lagged interval is empty and the product is one. Starting at index seven it contains index five. The theta product always includes the current index.",
+      "clause": "auxiliary-recurrences",
+      "conclusion": "The formula produces both new sigma values from earlier indices and then uses those new values in computing theta, matching the first three lines of equation one hundred twenty-two.",
+      "definitions": "Both sigma updates subtract the indeterminate times the product of the two sigma sequences over the inclusive interval from five to the current index minus two. The theta update uses that product from five through the current index.",
+      "dependencies": "Finset.Icc implements both inclusive intervals. Natural subtraction in the lagging upper bound agrees with integer subtraction throughout the stated recurrence range.",
+      "hypotheses": "The first terms are respectively the product of the preceding sigma pair, the square of the preceding tilde sigma, and the square of the preceding theta. The seeds give the required preceding terms at index five.",
+      "nonvacuity": "The current sigmas depend only on earlier values, while the new theta uses those now determined sigmas and the preceding theta. This gives a well-founded step.",
+      "quantifiers": "For every natural index at least five, all three auxiliary recurrences hold at that same index.",
+      "scope_and_credit": "These are the auxiliary updates in the original Laplacian recurrence of Dorogovtsev and Krapivsky, with the paper’s recurrence index renamed to distinguish it from the generation binder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first general step the theta product comprises indices three, four and five, and the preceding pi is the initial pi at index four.",
+      "clause": "factor-recurrence",
+      "conclusion": "The target preserves the square of the previous factor, the coefficient two, the subtraction, the power on each theta, and both inclusive product bounds.",
+      "definitions": "The update subtracts twice the product of squared theta polynomials, taken from index three through the current index, from the square of the preceding pi.",
+      "dependencies": "The multiplication, powers and finite product take place in the integer polynomial ring, with Finset.Icc providing the closed index interval.",
+      "hypotheses": "The needed theta entries are initialized at three and four and computed through the current index. The preceding pi is available from initialization or the preceding step.",
+      "nonvacuity": "Computing pi after theta yields the factor from already determined polynomial values and does not rely on the sought determinant factorization.",
+      "quantifiers": "The factor update is the fourth conjunct of the common universal recurrence, so it holds for each natural index at least five.",
+      "scope_and_credit": "This is the last line of equation one hundred twenty-two, distinguished from the adjacency polynomial recurrence in Section Three subsection C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the expected degree is one, in agreement with the first initial polynomial. Index zero is outside the assertion.",
+      "clause": "factor-degrees",
+      "conclusion": "The degree matches the description immediately after equation one hundred twenty. The positive degree also excludes the zero polynomial under the natDegree convention.",
+      "definitions": "The usual polynomial degree is represented by natDegree. The required value is the power of two whose exponent is the index minus one.",
+      "dependencies": "Mathlib natDegree records the natural-number degree of a nonzero polynomial, and the degree is preserved by injective coefficient inclusion.",
+      "hypotheses": "The lower bound of one makes the exponent ordinary nonnegative subtraction and gives a strictly positive target degree.",
+      "nonvacuity": "The degree requirement constrains the recursively fixed factors; it is not used as an assumption about those factors in the determinant identity.",
+      "quantifiers": "For each positive natural factor index the same pi sequence used in the determinant has the specified degree.",
+      "scope_and_credit": "This is part of the original paper’s description of its factors. Leading or lower coefficient formulas beyond equation one hundred twenty-two are outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the factor interval is empty and the shifted determinant is minus the indeterminate. At n equal to one the product contains only the first factor.",
+      "clause": "all-generation-factorization",
+      "conclusion": "The polynomial equality states equation one hundred twenty for every finite generation, with the original continuation conjecture as the affirmative target.",
+      "definitions": "The left side is the determinant of the shifted ordinary graph Laplacian. The right side multiplies the negative indeterminate by the factors from one through the current generation.",
+      "dependencies": "The equality uses Matrix.det and Finset.Icc over the integer polynomial ring. Relabeling the rows and columns together leaves the determinant unchanged.",
+      "hypotheses": "The graph is the specified tree and the factors are those fixed by the initial conditions and recurrences. There is no assumption restricting n to the generations checked in the paper.",
+      "nonvacuity": "The factor family is fixed by recursion while the determinant is fixed by the labeled tree. The target relates them at every generation, including those beyond the paper’s computations.",
+      "quantifiers": "The determinant equality is universal in natural generation n, under the outer existential selection of one common system of polynomial sequences.",
+      "scope_and_credit": "The authors explicitly conjecture the continuation on page thirteen. Appendix B and the computations through the ninth generation give finite evidence for the proposed identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48f8b3e5a3074ddd0725b56f2fa086ee33cd1824b0e18920c2576ca4c7c32dc3",
+  "repository": "lean4human/L4H-20261211-101851-3AAB-DorogovtsevKrapivskyTreeLaplacianPolynomialRecurrence",
+  "reviewer_operation": "site-review-sDIujPMEdHeViealkA9LZITRMPRDkoiVWmaSunVxI9M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scope is the original conjecture in Section Three subsection D on pages twelve and thirteen. The clauses account for the seed and the constrained growth rule, the graph Laplacian and its determinant convention, the four polynomial families, all eight initial values, the shared universal recurrence with all four updates, the factor degrees, and the factorization at every finite generation. The lower endpoints and empty products agree with the source model and polynomial identities. Appendix B provides finite corroboration. The adjacency recurrence and the separate degree or spectral estimates make no additional demands on this conjecture.",
+  "source_digest": "480d2475736c2f97d3313ca7f35a7242306f7ca331dfe01c9c5046c8d219eb8b",
+  "target_id": "proposition"
+}
