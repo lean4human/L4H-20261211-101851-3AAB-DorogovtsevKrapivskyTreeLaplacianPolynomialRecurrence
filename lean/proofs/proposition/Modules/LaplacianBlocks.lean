@@ -58,6 +58,7 @@ theorem laplacian_blocks (n : ℕ) :
     (treeMatrix (n + 1)).submatrix (treeLayers n) (treeLayers n) = _
   rw [hdiag, treeMatrix_blocks]
   ext (a | a) (b | b) <;> simp [treeLaplacian]
+  ring
 
 theorem lap_block_det {R ι : Type*} [CommRing R] [IsDomain R]
     [Fintype ι] [DecidableEq ι] (A : Matrix ι ι R) (p q : R) (hpq : p + q ≠ 0) :
